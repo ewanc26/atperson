@@ -25,8 +25,18 @@ atp_status atp_bootstrap_home(const char *home_directory, char *notice,
                               size_t notice_bytes);
 
 /*
+ * Moves an existing ~/.ewanc26/atperson into the default location once, so
+ * data from older builds keeps working. Does nothing when ATPERSON_HOME is set,
+ * when the default already exists, or when there is no old folder. Never
+ * overwrites. Returns ATP_ERR_IO when the move fails; the old folder is then
+ * left in place and the caller should stop rather than start empty.
+ */
+atp_status atp_adopt_legacy_home(void);
+
+/*
  * Resolves the data directory atperson should bootstrap into out_buffer:
- * $ATPERSON_HOME when set, else $HOME/.ewanc26/atperson, else ".atperson"
+ * $ATPERSON_HOME when set, else $XDG_STATE_HOME/ewanc26/atperson, else
+ * $HOME/.local/state/ewanc26/atperson, else ".atperson"
  * in the working directory. Mirrors the runtime's data_dir() logic so the
  * C bootstrap and the C++ runtime always agree on the location.
  *

@@ -87,6 +87,11 @@ int main(int argc, char **argv) {
 
         const std::string_view command = argv[1];
         char home_buffer[4096];
+        if (command != "protocol" && atp_adopt_legacy_home() != ATP_OK) {
+            std::cerr << "atperson: could not move the old ~/.ewanc26/atperson folder into "
+                         "~/.local/state/ewanc26; move it by hand or set ATPERSON_HOME\n";
+            return 1;
+        }
         if (command != "protocol" &&
             atp_default_home_directory(home_buffer, sizeof(home_buffer), nullptr) != nullptr) {
             char notice[ATP_BOOTSTRAP_NOTICE_BYTES];

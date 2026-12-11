@@ -429,7 +429,7 @@ ledger id. Memory remains serialisable and replayable from the ledger.
 
 `sync` consumes bounded timeline pages through Wolfram's cursor-aware timeline
 API and persists interrupted catch-up state in
-`~/.ewanc26/atperson/ingestion-state.json` (override with
+`~/.local/state/ewanc26/atperson/ingestion-state.json` (override with
 `ATPERSON_INGESTION_STATE`).
 
 The cursor is C++ runtime metadata, not learned state:

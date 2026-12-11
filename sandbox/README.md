@@ -10,7 +10,7 @@ network or the live data directory.
 `sandbox/bin/atperson-sandbox` is a wrapper around the `atperson` CLI that pins
 `ATPERSON_HOME` to an isolated directory (`sandbox/data` by default) and unsets
 network credentials before every invocation. Nothing it runs can touch the live
-model in `~/.ewanc26/atperson`, establish a PDS session, or reach Jetstream.
+model in `~/.local/state/ewanc26/atperson`, establish a PDS session, or reach Jetstream.
 
 The sandbox builds against the core-only configuration
 (`ATPERSON_BUILD_NETWORK=OFF`), so Wolfram is not required.
