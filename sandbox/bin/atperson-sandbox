@@ -3,7 +3,7 @@
 #
 # Runs the atperson CLI against an isolated data directory so training,
 # planning and inspection can be exercised without touching the live
-# model in ~/.ewanc26/atperson or the network.
+# model in ~/.local/state/ewanc26/atperson or the network.
 #
 # Usage:
 #   sandbox/bin/atperson-sandbox <init|reset|run|scenario> [args...]

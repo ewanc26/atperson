@@ -210,7 +210,7 @@ Policy v1 uses the portable deterministic CPU backend, keeps the C23 learner und
 By default, state lives under:
 
 ```text
-~/.ewanc26/atperson/
+~/.local/state/ewanc26/atperson/
 ```
 
 The main files are the model snapshot (`model.bin`), observation ledger (`ledger.bin`) and ingestion cursor (`ingestion-state.json`). The whole directory can be moved with `ATPERSON_HOME`; individual paths can also be overridden.

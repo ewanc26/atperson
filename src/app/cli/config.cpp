@@ -61,9 +61,14 @@ std::filesystem::path data_dir() {
     if (const std::string home_data = env_or("ATPERSON_HOME"); !home_data.empty()) {
         return home_data;
     }
+    // Mirrors atp_default_home_directory in the C core.
+    if (const char *xdg_state = std::getenv("XDG_STATE_HOME");
+        xdg_state && xdg_state[0] == '/') {
+        return std::filesystem::path(xdg_state) / "ewanc26" / "atperson";
+    }
     const char *home = std::getenv("HOME");
     if (home && home[0] != '\0') {
-        return std::filesystem::path(home) / ".ewanc26" / "atperson";
+        return std::filesystem::path(home) / ".local" / "state" / "ewanc26" / "atperson";
     }
     return ".atperson";
 }

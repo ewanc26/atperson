@@ -9,7 +9,7 @@
 #   max-hours  total wall-clock limit (default 1; 0 = run until stopped)
 # Stop early with Ctrl-C, or `atperson control pause` (the loop then idles and
 # resumes after `atperson control resume`).
-# Load settings first: set -a; . "$HOME/.ewanc26/atperson/.env"; set +a
+# Load settings first: set -a; . "$HOME/.local/state/ewanc26/atperson/.env"; set +a
 BIN=${1:-./build/atperson}
 CHUNK_S=${2:-300}
 MAX_H=${3:-1}

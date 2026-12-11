@@ -33,7 +33,7 @@ network is a candidate observation. A live run saves the model and resume
 cursor when it ends, so run it in bounded chunks:
 
 ```sh
-set -a; . "$HOME/.ewanc26/atperson/.env"; set +a
+set -a; . "$HOME/.local/state/ewanc26/atperson/.env"; set +a
 scripts/whole-network.sh ./build/atperson 300 1   # binary, chunk seconds, max hours
 ```
 
@@ -194,7 +194,7 @@ atperson jetstream --collections ./collections.txt
 or configure a default:
 
 ```sh
-export ATPERSON_JETSTREAM_COLLECTIONS_FILE="$HOME/.ewanc26/atperson/jetstream-collections.txt"
+export ATPERSON_JETSTREAM_COLLECTIONS_FILE="$HOME/.local/state/ewanc26/atperson/jetstream-collections.txt"
 ```
 
 The file is plain text, one Jetstream `wantedCollections` value per line:

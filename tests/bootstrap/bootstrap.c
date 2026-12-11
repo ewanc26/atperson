@@ -150,12 +150,47 @@ static void test_default_home_directory(void) {
     assert(required == strlen("/tmp/atperson-override") + 1);
     unsetenv("ATPERSON_HOME");
 
-    /* Without it, $HOME/.ewanc26/atperson. */
+    /* Without it, $HOME/.local/state/ewanc26/atperson. */
+    unsetenv("XDG_STATE_HOME");
     assert(atp_default_home_directory(buffer, sizeof(buffer), &required) == buffer);
     const char *home = getenv("HOME");
     assert(home != NULL);
     assert(strncmp(buffer, home, strlen(home)) == 0);
-    assert(strstr(buffer, "/.ewanc26/atperson") != NULL);
+    assert(strstr(buffer, "/.local/state/ewanc26/atperson") != NULL);
+
+    /* With an absolute XDG_STATE_HOME, $XDG_STATE_HOME/ewanc26/atperson. */
+    setenv("XDG_STATE_HOME", "/tmp/atperson-xdg-state", 1);
+    assert(atp_default_home_directory(buffer, sizeof(buffer), &required) == buffer);
+    assert(strcmp(buffer, "/tmp/atperson-xdg-state/ewanc26/atperson") == 0);
+    unsetenv("XDG_STATE_HOME");
+
+    /* An old ~/.ewanc26/atperson is moved to the default once; nothing is overwritten. */
+    char saved_home[4096];
+    snprintf(saved_home, sizeof(saved_home), "%s", home);
+    char tmp_home[256];
+    snprintf(tmp_home, sizeof(tmp_home), "/tmp/atperson-adopt-%ld", (long)getpid());
+    assert(mkdir(tmp_home, 0700) == 0);
+    char old_dir[256], old_file[256], new_file[256];
+    snprintf(old_dir, sizeof(old_dir), "%s/.ewanc26/atperson", tmp_home);
+    snprintf(old_file, sizeof(old_file), "%s/oauth.json", old_dir);
+    snprintf(new_file, sizeof(new_file), "%s/.local/state/ewanc26/atperson/oauth.json", tmp_home);
+    char legacy_root[256];
+    snprintf(legacy_root, sizeof(legacy_root), "%s/.ewanc26", tmp_home);
+    assert(mkdir(legacy_root, 0700) == 0);
+    assert(mkdir(old_dir, 0700) == 0);
+    FILE *seed = fopen(old_file, "w");
+    assert(seed != NULL);
+    fputs("{}", seed);
+    fclose(seed);
+    setenv("HOME", tmp_home, 1);
+    unsetenv("ATPERSON_HOME");
+    assert(atp_adopt_legacy_home() == ATP_OK);
+    FILE *moved = fopen(new_file, "r");
+    assert(moved != NULL);
+    fclose(moved);
+    assert(access(old_file, F_OK) != 0);
+    assert(atp_adopt_legacy_home() == ATP_OK); /* second run: nothing to do */
+    setenv("HOME", saved_home, 1);
 
     /* Too-small buffer reports the required size and returns NULL. */
     assert(atp_default_home_directory(buffer, 2, &required) == NULL);

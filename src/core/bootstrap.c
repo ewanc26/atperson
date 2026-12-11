@@ -1,7 +1,8 @@
 /*
  * atperson bootstrap: first-run environment preparation.
  *
- * When the data directory (~/.ewanc26/atperson) or the .env file does not
+ * When the data directory ($XDG_STATE_HOME/ewanc26/atperson, by default
+ * ~/.local/state/ewanc26/atperson) or the .env file does not
  * exist, this module creates both before any other command runs:
  *
  *   - the data directory (mode 0700, owner-only);
@@ -35,7 +36,7 @@ static const char *const atp_env_template =
     "# Fill it in and source it (or export the variables) before running\n"
     "# `atperson sync` or `atperson cursor`:\n"
     "#\n"
-    "#   set -a; . \"$HOME/.ewanc26/atperson/.env\"; set +a\n"
+    "#   set -a; . \"$HOME/.local/state/ewanc26/atperson/.env\"; set +a\n"
     "#\n"
     "# Do not commit this file. Mode 0600.\n"
     "\n"
@@ -52,7 +53,7 @@ static const char *const atp_env_template =
     "# PDS/service URL (optional, default https://bsky.social).\n"
     "ATPERSON_SERVICE=\n"
     "\n"
-    "# Data directory override (optional, default ~/.ewanc26/atperson).\n"
+    "# Data directory override (optional, default ~/.local/state/ewanc26/atperson).\n"
     "ATPERSON_HOME=\n"
     "\n"
     "# Per-path overrides (optional; defaults live under the data directory).\n"
@@ -238,7 +239,11 @@ const char *atp_default_home_directory(char *out_buffer, size_t buffer_bytes,
         return out_buffer;
     }
 
-    const int written = snprintf(out_buffer, buffer_bytes, "%s/.ewanc26/atperson", home);
+    const char *xdg_state = getenv("XDG_STATE_HOME");
+    const int written =
+        (xdg_state != NULL && xdg_state[0] == '/')
+            ? snprintf(out_buffer, buffer_bytes, "%s/ewanc26/atperson", xdg_state)
+            : snprintf(out_buffer, buffer_bytes, "%s/.local/state/ewanc26/atperson", home);
     if (required_bytes != NULL) {
         *required_bytes = (written < 0) ? 0 : (size_t)written + 1;
     }
@@ -246,4 +251,50 @@ const char *atp_default_home_directory(char *out_buffer, size_t buffer_bytes,
         return NULL;
     }
     return out_buffer;
+}
+
+atp_status atp_adopt_legacy_home(void) {
+    /* An explicit ATPERSON_HOME is the user's own choice: leave it alone. */
+    const char *explicit_home = getenv("ATPERSON_HOME");
+    if (explicit_home != NULL && explicit_home[0] != '\0') {
+        return ATP_OK;
+    }
+    const char *home = getenv("HOME");
+    if (home == NULL || home[0] == '\0') {
+        return ATP_OK;
+    }
+
+    char target[4096];
+    if (atp_default_home_directory(target, sizeof(target), NULL) == NULL) {
+        return ATP_ERR_IO;
+    }
+    char legacy[4096];
+    if (snprintf(legacy, sizeof(legacy), "%s/.ewanc26/atperson", home) < 0) {
+        return ATP_ERR_IO;
+    }
+
+    struct stat st;
+    if (stat(target, &st) == 0 || stat(legacy, &st) != 0 || !S_ISDIR(st.st_mode)) {
+        return ATP_OK;
+    }
+
+    /* Create the parent of the target, then move the folder into place once. */
+    char parent[4096];
+    memcpy(parent, target, strlen(target) + 1);
+    char *slash = strrchr(parent, '/');
+    if (slash != NULL && slash != parent) {
+        *slash = '\0';
+        if (atp_mkdir_p(parent) != 0 && errno != EEXIST) {
+            return ATP_ERR_IO;
+        }
+    }
+    if (rename(legacy, target) != 0) {
+        return ATP_ERR_IO;
+    }
+
+    char legacy_root[4096];
+    if (snprintf(legacy_root, sizeof(legacy_root), "%s/.ewanc26", home) >= 0) {
+        rmdir(legacy_root); /* only succeeds when nothing else is left in it */
+    }
+    return ATP_OK;
 }
