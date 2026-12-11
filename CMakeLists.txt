@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.24)
 
 project(
   atperson
-  VERSION 0.1.0
+  VERSION 0.2.0
   DESCRIPTION "A persistent learning entity for the AT Protocol"
   LANGUAGES C CXX)
 
