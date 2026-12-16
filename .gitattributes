@@ -1,0 +1,3 @@
+
+# Language statistics: generated and built output is not counted.
+fuzz/corpus/gen/** linguist-generated
