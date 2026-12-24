@@ -123,7 +123,7 @@ static int run_compact(const char *dir) {
     uint64_t ids[8] = {0};
     CHECK(build_fixture(ledger, ids) == 0);
 
-    /* --- Outcomes and ids before compaction. --- */
+    /* Outcomes and ids before compaction. */
     uint64_t before[8] = {0};
     CHECK(snapshot_outcomes(ledger, before, 8u) == 0);
     CHECK(before[0] == (uint64_t)ATP_LEDGER_OUTCOME_LEARNED);
@@ -133,14 +133,13 @@ static int run_compact(const char *dir) {
     CHECK(before[6] == (uint64_t)ATP_LEDGER_OUTCOME_WITHDRAWN);
     CHECK(before[7] == (uint64_t)ATP_LEDGER_OUTCOME_WITHDRAWN);
 
-    /* --- Payloads before: all eight retained. --- */
+    /* Payloads before: all eight retained. */
     for (size_t i = 0u; i < 8u; ++i) {
         size_t len = 0u;
         CHECK(atp_ledger_entry_payload(ledger, ids[i], NULL, 0u, &len) == ATP_OK);
         CHECK(len > 0u);
     }
 
-    /* --- Compaction report. --- */
     atp_compact_report report = {0};
     CHECK(atp_ledger_compact(ledger, &report) == ATP_OK);
     CHECK(report.entries == 8u);
@@ -149,7 +148,7 @@ static int run_compact(const char *dir) {
     CHECK(report.bytes_before > report.bytes_after);
     CHECK(report.bytes_after > 12u);
 
-    /* --- Outcomes and ids identical after compaction. --- */
+    /* Outcomes and ids identical after compaction. */
     uint64_t after[8] = {0};
     CHECK(snapshot_outcomes(ledger, after, 8u) == 0);
     for (size_t i = 0u; i < 8u; ++i) {
@@ -159,7 +158,7 @@ static int run_compact(const char *dir) {
         CHECK(entry.id == ids[i]); /* ids stable across generations */
     }
 
-    /* --- Payload retention rules. --- */
+    /* Payload retention rules. */
     for (size_t i = 0u; i < 6u; ++i) {
         size_t len = 0u;
         CHECK(atp_ledger_entry_payload(ledger, ids[i], NULL, 0u, &len) == ATP_OK);
@@ -176,7 +175,7 @@ static int run_compact(const char *dir) {
     CHECK(atp_ledger_entry_payload(ledger, ids[0], buffer, sizeof(buffer), &len) == ATP_OK);
     CHECK(len == 9u && memcmp(buffer, "wolf moon", 9u) == 0);
 
-    /* --- Dedup unchanged: the same (source, digest) keys still hit. --- */
+    /* Dedup unchanged: the same (source, digest) keys still hit. */
     uint64_t id = 0u;
     atp_status status = ATP_OK;
     CHECK(atp_ledger_append(ledger, "at://c/1", "did:plc:a", 100u,
@@ -198,7 +197,7 @@ static int run_compact(const char *dir) {
     CHECK(id == 9u);
     atp_ledger_destroy(ledger);
 
-    /* --- Reopen: the compacted generation loads with the same state. --- */
+    /* Reopen: the compacted generation loads with the same state. */
     ledger = open_ledger(dir);
     uint64_t reopened[9] = {0};
     CHECK(snapshot_outcomes(ledger, reopened, 9u) == 0);
@@ -261,7 +260,7 @@ static int run_compact(const char *dir) {
     }
     atp_ledger_destroy(ledger);
 
-    /* --- Empty ledger compaction: valid no-op generation. --- */
+    /* Empty ledger compaction: valid no-op generation. */
     remove_dir_files(dir);
     CHECK(atp_mkdir(dir) == 0);
     ledger = open_ledger(dir);

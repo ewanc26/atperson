@@ -85,7 +85,7 @@ static int run_withdraw(const char *dir) {
                                           ATP_LEDGER_OUTCOME_SKIPPED);
     CHECK(a == 1u && b == 2u && c == 3u && d == 4u);
 
-    /* --- Withdraw by id: single entry, siblings untouched. --- */
+    /* Withdraw by id: single entry, siblings untouched. */
     CHECK(atp_ledger_withdraw(ledger, b) == ATP_OK);
     atp_ledger_entry entry = {0};
     CHECK(atp_ledger_entry_at(ledger, 1u, &entry) == ATP_OK);
@@ -93,16 +93,16 @@ static int run_withdraw(const char *dir) {
     CHECK(atp_ledger_entry_at(ledger, 0u, &entry) == ATP_OK);
     CHECK(entry.outcome == ATP_LEDGER_OUTCOME_LEARNED);
 
-    /* --- Idempotency: withdrawing again is a no-op, not an error. --- */
+    /* Idempotency: withdrawing again is a no-op, not an error. */
     CHECK(atp_ledger_withdraw(ledger, b) == ATP_OK);
     CHECK(atp_ledger_entry_at(ledger, 1u, &entry) == ATP_OK);
     CHECK(entry.outcome == ATP_LEDGER_OUTCOME_WITHDRAWN);
 
-    /* --- A withdrawn entry cannot regress to PENDING. --- */
+    /* A withdrawn entry cannot regress to PENDING. */
     CHECK(atp_ledger_set_outcome(ledger, b, ATP_LEDGER_OUTCOME_PENDING) ==
           ATP_ERR_INVALID_ARGUMENT);
 
-    /* --- Withdraw by source: covers a deleted AT record. --- */
+    /* Withdraw by source: covers a deleted AT record. */
     CHECK(atp_ledger_withdraw_source(ledger, "at://w/3") == 1u);
     CHECK(atp_ledger_entry_at(ledger, 2u, &entry) == ATP_OK);
     CHECK(entry.outcome == ATP_LEDGER_OUTCOME_WITHDRAWN);
@@ -111,14 +111,14 @@ static int run_withdraw(const char *dir) {
     /* A missing source withdraws nothing. */
     CHECK(atp_ledger_withdraw_source(ledger, "at://nope") == 0u);
 
-    /* --- Withdraw by author: excludes an account entirely. --- */
+    /* Withdraw by author: excludes an account entirely. */
     /* did:plc:a has entries 1 (LEARNED) and 2 (already WITHDRAWN). */
     CHECK(atp_ledger_withdraw_author(ledger, "did:plc:a") == 1u);
     CHECK(atp_ledger_entry_at(ledger, 0u, &entry) == ATP_OK);
     CHECK(entry.outcome == ATP_LEDGER_OUTCOME_WITHDRAWN);
     CHECK(atp_ledger_withdraw_author(ledger, "did:plc:a") == 0u);
 
-    /* --- Withdrawal blocks re-append: the observation is history. --- */
+    /* Withdrawal blocks re-append: the observation is history. */
     uint64_t id = 0u;
     atp_status status = ATP_OK;
     CHECK(atp_ledger_append(ledger, "at://w/1", "did:plc:a", 100u,
@@ -126,12 +126,12 @@ static int run_withdraw(const char *dir) {
                             ATP_LEDGER_OUTCOME_LEARNED, "wolf moon", 9u, &id,
                             &status) == ATP_LEDGER_EXISTS_COMMITTED);
 
-    /* --- Edited record: same URI, new content appends fresh. --- */
+    /* Edited record: same URI, new content appends fresh. */
     const uint64_t edited = append_observation(ledger, "at://w/1", "did:plc:a", "wolf moon risen",
                                                ATP_LEDGER_OUTCOME_LEARNED);
     CHECK(edited == 5u);
 
-    /* --- Restart: withdrawal patches survive reopen. --- */
+    /* Restart: withdrawal patches survive reopen. */
     atp_ledger_destroy(ledger);
     ledger = open_ledger(dir);
     CHECK(atp_ledger_entry_at(ledger, 0u, &entry) == ATP_OK);
@@ -145,7 +145,7 @@ static int run_withdraw(const char *dir) {
     CHECK(atp_ledger_entry_at(ledger, 4u, &entry) == ATP_OK);
     CHECK(entry.outcome == ATP_LEDGER_OUTCOME_LEARNED);
 
-    /* --- Rebuild excludes withdrawn contributions entirely. --- */
+    /* Rebuild excludes withdrawn contributions entirely. */
     atp_graph_config config = atp_graph_default_config();
     atp_graph *rebuilt = atp_graph_create(&config);
     atp_replay_report report = {0};
@@ -165,7 +165,7 @@ static int run_withdraw(const char *dir) {
     /* The withdrawn text's distinctive token never entered the graph. */
     CHECK(atp_graph_familiarity(rebuilt, "fire") == 0.0f);
 
-    /* --- Determinism with withdrawals: rebuild twice, compare. --- */
+    /* Determinism with withdrawals: rebuild twice, compare. */
     atp_graph *again = atp_graph_create(&config);
     atp_replay_report second_report = {0};
     CHECK(atp_replay_ledger(ledger, again, &second_report) == ATP_OK);
@@ -176,7 +176,6 @@ static int run_withdraw(const char *dir) {
     CHECK(sa.training_steps == sb.training_steps && sa.mean_loss == sb.mean_loss);
     CHECK(atp_graph_familiarity(rebuilt, "moon") == atp_graph_familiarity(again, "moon"));
 
-    /* --- Argument validation. --- */
     CHECK(atp_ledger_withdraw(NULL, 1u) == ATP_ERR_INVALID_ARGUMENT);
     CHECK(atp_ledger_withdraw(ledger, 0u) == ATP_ERR_NOT_FOUND);
     CHECK(atp_ledger_withdraw(ledger, 999u) == ATP_ERR_NOT_FOUND);

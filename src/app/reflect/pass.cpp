@@ -64,7 +64,7 @@ ReflectionReport run_reflection_pass(const std::filesystem::path &thoughts_path,
     const std::string now_string = rfc3339_from_unix(static_cast<std::int64_t>(now));
     const std::string start_string = rfc3339_from_unix(static_cast<std::int64_t>(start));
 
-    /* --- read-only window metrics ------------------------------------ */
+    /* read-only window metrics */
 
     struct ValenceGroup {
         std::string token;
@@ -174,7 +174,7 @@ ReflectionReport run_reflection_pass(const std::filesystem::path &thoughts_path,
         }
     }
 
-    /* --- movement triggers (evaluated every pass) -------------------- */
+    /* movement triggers (evaluated every pass) */
 
     /* Determinism bound: a window produces its movement burst at most once.
      * A rerun over the same inputs and clock writes nothing new, so the
@@ -275,7 +275,7 @@ ReflectionReport run_reflection_pass(const std::filesystem::path &thoughts_path,
         }
     }
 
-    /* --- scheduled consolidation (cadence-gated) ---------------------- */
+    /* scheduled consolidation (cadence-gated) */
 
     std::uint64_t last_consolidation = 0u;
     for (const Thought &entry : contents.thoughts) {
@@ -292,7 +292,7 @@ ReflectionReport run_reflection_pass(const std::filesystem::path &thoughts_path,
         last_consolidation == 0u || now < last_consolidation ||
         now - last_consolidation >= cadence;
 
-    /* --- bounded write phase ----------------------------------------- */
+    /* bounded write phase */
 
     std::size_t budget = config.max_thoughts;
     for (auto &candidate : candidates) {

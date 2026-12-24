@@ -104,8 +104,6 @@ void append_event(const std::filesystem::path &path, std::string_view via, std::
     atperson::append_journal_event(path, entry);
 }
 
-/* --- thought store ---------------------------------------------------- */
-
 int test_store_round_trip() {
     const auto dir = scratch_dir("store");
     const auto store = dir / "thoughts";
@@ -237,8 +235,6 @@ int test_store_round_trip() {
     }
     return 0;
 }
-
-/* --- reflection pass -------------------------------------------------- */
 
 int test_valence_trigger_without_scheduled_pass() {
     const auto dir = scratch_dir("trigger");
@@ -511,8 +507,6 @@ int test_non_training_read_only() {
     }
     return 0;
 }
-
-/* --- CLI atoms -------------------------------------------------------- */
 
 int test_cli_surface() {
     const auto dir = scratch_dir("cli");

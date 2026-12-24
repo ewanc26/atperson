@@ -40,10 +40,6 @@ void expect(PolicyReason reason, bool eligible, const PolicyPost &post,
                 decision.eligible ? "" : " (skipped)");
 }
 
-/* ---------------------------------------------------------------- */
-/* Eligible classes                                                  */
-/* ---------------------------------------------------------------- */
-
 void test_plain_post_is_eligible() {
     expect(PolicyReason::Eligible, true, plain_post(), "plain post");
 }
@@ -59,10 +55,6 @@ void test_reply_is_eligible_and_tagged() {
     post.is_reply = true;
     expect(PolicyReason::Reply, true, post, "reply");
 }
-
-/* ---------------------------------------------------------------- */
-/* Skip classes                                                      */
-/* ---------------------------------------------------------------- */
 
 void test_self_authored_is_skipped() {
     PolicyPost post = plain_post();
@@ -132,10 +124,6 @@ void test_private_message_payload_is_never_learnable() {
     expect(PolicyReason::UnsupportedRecord, false, post,
            "private-message payload");
 }
-
-/* ---------------------------------------------------------------- */
-/* Precedence                                                        */
-/* ---------------------------------------------------------------- */
 
 void test_self_authored_beats_viewer_state() {
     /* The account's own output is skipped even when viewer state is set:

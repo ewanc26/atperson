@@ -21,21 +21,21 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* --- Candidate aggregation (candidates.c) --- */
+/* Candidate aggregation (candidates.c) */
 
 atp_status atp_graph_action_candidates(const atp_graph *graph, const char *context,
                                        atp_action_candidate *out, size_t capacity,
                                        size_t *out_count);
 
-/* --- Plan ordering (ordering.c) --- */
+/* Plan ordering (ordering.c) */
 
 int atp_action_plan_compare(const atp_action_plan *a, const atp_action_plan *b);
 
-/* --- Bounded plan generation (plans.c) --- */
+/* Bounded plan generation (plans.c) */
 
 atp_action_plan_config atp_action_plan_default_config(void);
 
-/* --- Guarded decision layer (guard.c) --- */
+/* Guarded decision layer (guard.c) */
 
 atp_action_guard_config atp_action_guard_default_config(void);
 atp_status atp_action_decide(const atp_graph *graph, const char *context,

@@ -27,10 +27,6 @@
 
 namespace {
 
-/* ---------------------------------------------------------------- */
-/* Reproducible pseudo-random generation                             */
-/* ---------------------------------------------------------------- */
-
 struct Xorshift {
     std::uint64_t state;
     explicit Xorshift(std::uint64_t seed) : state(seed ? seed : 0x9E3779B97F4A7C15ull) {}
@@ -78,10 +74,6 @@ std::filesystem::path scratch_dir(const char *tag) {
     return root;
 }
 
-/* ---------------------------------------------------------------- */
-/* Snapshot round-trip property                                      */
-/* ---------------------------------------------------------------- */
-
 void test_snapshot_round_trip_equivalence() {
     for (std::uint64_t seed = 1u; seed <= 8u; ++seed) {
         Xorshift rng(seed * 0x2545F4914F6CDD1Dull);
@@ -112,10 +104,6 @@ void test_snapshot_round_trip_equivalence() {
         }
     }
 }
-
-/* ---------------------------------------------------------------- */
-/* Ledger round-trip property                                        */
-/* ---------------------------------------------------------------- */
 
 void test_ledger_round_trip_equivalence() {
     for (std::uint64_t seed = 1u; seed <= 8u; ++seed) {
@@ -163,10 +151,6 @@ void test_ledger_round_trip_equivalence() {
         assert(result == atperson::LedgerResult::ExistsCommitted);
     }
 }
-
-/* ---------------------------------------------------------------- */
-/* Replay equivalence property                                      */
-/* ---------------------------------------------------------------- */
 
 void test_replay_converges_to_observed_state() {
     for (std::uint64_t seed = 1u; seed <= 4u; ++seed) {
@@ -217,9 +201,7 @@ void test_replay_converges_to_observed_state() {
     }
 }
 
-/* ---------------------------------------------------------------- */
-/* Valence round-trip property (issue #13)                           */
-/* ---------------------------------------------------------------- */
+/* Valence round-trip property (issue #13) */
 
 void test_valence_round_trip_equivalence() {
     for (std::uint64_t seed = 1u; seed <= 8u; ++seed) {
@@ -329,10 +311,6 @@ void test_valence_round_trip_equivalence() {
     }
 }
 
-/* ---------------------------------------------------------------- */
-/* Vocabulary pruning properties                                     */
-/* ---------------------------------------------------------------- */
-
 void feed_with_valence(atperson::LanguageGraph &graph, std::uint64_t seed) {
     Xorshift rng(seed * 0xD1B54A32D192ED03ull);
     for (std::uint32_t i = 0u; i < 60u; ++i) {
@@ -401,10 +379,6 @@ void test_prune_properties() {
         assert(loaded.valence_records().size() == records_after.size());
     }
 }
-
-/* ---------------------------------------------------------------- */
-/* Payload release properties                                        */
-/* ---------------------------------------------------------------- */
 
 void test_release_partitions_replay() {
     for (std::uint64_t seed = 1u; seed <= 8u; ++seed) {

@@ -29,10 +29,6 @@ namespace atperson::e2e {
  * run's contents, so a scenario is never polluted by an earlier failure. */
 [[nodiscard]] std::filesystem::path scratch_dir(std::string_view tag);
 
-/* ---------------------------------------------------------------- */
-/* Scripted feed fixture                                             */
-/* ---------------------------------------------------------------- */
-
 /* One scripted page: items plus the next cursor. `failure` makes the
  * fetcher throw instead of returning the page (retryable transport
  * failure). */
@@ -60,10 +56,6 @@ class ScriptedFeed {
   private:
     std::vector<ScriptedPage> pages_;
 };
-
-/* ---------------------------------------------------------------- */
-/* Durable scenario runner                                           */
-/* ---------------------------------------------------------------- */
 
 /* Paths and run() mirror the CLI command composition (sync.cpp run order):
  * load state -> run_sync -> save snapshot -> save state. The runner is the
@@ -116,10 +108,6 @@ struct Scenario {
  * digests, and a host that loses everything and rebuilds from the network
  * must produce the same digest as the host that lost it. */
 [[nodiscard]] std::string final_state_digest(const Scenario &scenario);
-
-/* ---------------------------------------------------------------- */
-/* Scenario groups, one per concern                                 */
-/* ---------------------------------------------------------------- */
 
 /* Ingestion and catch-up: multi-run traversal, crash recovery, retry,
  * dedup, withdrawal, planning abstention, cross-run determinism. */

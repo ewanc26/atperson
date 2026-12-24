@@ -18,8 +18,6 @@
 
 static const char *SNAPSHOT_PATH = "atperson-growth-test-snapshot.bin";
 
-/* -------- ceilings -------- */
-
 static void test_node_ceiling_whole_rejection(void) {
     atp_graph_config config = atp_graph_default_config();
     config.node_capacity_max = 10u;
@@ -134,8 +132,6 @@ static void test_ceiling_snapshot_roundtrip(void) {
 
     atp_graph_destroy(graph);
 }
-
-/* -------- pathology -------- */
 
 static void test_one_off_vocabulary_burst(void) {
     /* Every token unique: pure insertion pressure. The index must stay

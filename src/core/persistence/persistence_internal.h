@@ -26,7 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* --- Wire-format identifiers (formerly format.h) ---
+/* Wire-format identifiers (formerly format.h)
  *
  * This header owns identifiers only; changing these values is a format
  * change, not a refactor.
@@ -58,7 +58,7 @@
 #define ATP_SECTION_MIGRATIONS 12u
 #define ATP_SECTION_TRACKED_MAX 12u
 
-/* --- Wire buffer (wire.h) --- */
+/* Wire buffer (wire.h) */
 
 typedef struct atp_buffer {
     unsigned char *data;
@@ -82,7 +82,7 @@ bool atp_buffer_string_opt(atp_buffer *buffer, const char *text);
 bool atp_section_begin(atp_buffer *buffer, atp_section_writer *section, uint32_t tag);
 void atp_section_end(const atp_section_writer *section);
 
-/* --- Bounded reader (reader.h) --- */
+/* Bounded reader (reader.h) */
 
 typedef struct atp_reader {
     const unsigned char *data;
@@ -109,7 +109,7 @@ atp_graph *atp_load_finish(atp_graph *graph, const bool seen[ATP_SECTION_TRACKED
 
 atp_graph *atp_load_failure(atp_graph *graph, atp_status *status, atp_status failure);
 
-/* --- Shared section codecs (sections.c) --- */
+/* Shared section codecs (sections.c) */
 
 bool atp_encode_edges(const atp_graph *graph, atp_buffer *buffer);
 bool atp_encode_ledger(const atp_graph *graph, atp_buffer *buffer);
@@ -128,23 +128,23 @@ bool atp_decode_valence(atp_reader *reader, atp_graph *graph);
 bool atp_decode_episodes(atp_reader *reader, atp_graph *graph);
 bool atp_decode_nodes(atp_reader *reader, atp_graph *graph, bool with_importance);
 
-/* --- Legacy format (v5.c) --- */
+/* Legacy format (v5.c) */
 
 bool atp_encode_snapshot_v5(const atp_graph *graph, atp_buffer *buffer);
 atp_graph *atp_load_v5(const unsigned char *data, size_t size, atp_status *status);
 bool atp_decode_network(atp_reader *reader, atp_graph *graph);
 
-/* --- Explicit architecture formats v6/v7 (v6.c) --- */
+/* Explicit architecture formats v6/v7 (v6.c) */
 
 bool atp_encode_snapshot_v6(const atp_graph *graph, atp_buffer *buffer);
 bool atp_encode_snapshot_v7(const atp_graph *graph, atp_buffer *buffer);
 atp_graph *atp_load_v6(const unsigned char *data, size_t size, atp_status *status);
 atp_graph *atp_load_v7(const unsigned char *data, size_t size, atp_status *status);
 
-/* --- Historical migration (migration.c) --- */
+/* Historical migration (migration.c) */
 
 atp_graph *atp_load_v4(const unsigned char *data, size_t size, atp_status *status);
 
-/* --- Little-endian helpers are in io/portable.h --- */
+/* Little-endian helpers are in io/portable.h */
 
 #endif

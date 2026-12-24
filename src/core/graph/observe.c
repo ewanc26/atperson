@@ -125,8 +125,6 @@ atp_status atp_graph_observe_text(atp_graph *graph, const char *text, const char
     return ATP_OK;
 }
 
-/* -------- episodic memory -------- */
-
 typedef struct atp_token_count {
     uint32_t node_index;
     uint32_t count;

@@ -1,6 +1,6 @@
 #include "graph_internal.h"
 
-/* -------- hash indexes (issue #9) --------
+/* hash indexes (issue #9)
  *
  * Open-addressing indexes over the canonical node and edge arrays. The
  * arrays remain the source of truth; the indexes are derived state that
