@@ -6,8 +6,6 @@
  * encoder/decoder invariants.
  */
 
-/* --- Encode --- */
-
 bool atp_encode_edges(const atp_graph *graph, atp_buffer *buffer) {
     atp_section_writer section;
     if (!atp_section_begin(buffer, &section, ATP_SECTION_EDGES)) {
@@ -178,8 +176,6 @@ bool atp_snapshot_write(const char *path, atp_buffer *buffer) {
     free(buffer->data);
     return true;
 }
-
-/* --- Decode --- */
 
 bool atp_decode_edges(atp_reader *reader, atp_graph *graph) {
     uint64_t count = 0u;

@@ -19,8 +19,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* -------- harness -------- */
-
 #define MAX_TOKENS 64
 #define MAX_TOKEN_BYTES 128
 
@@ -85,8 +83,6 @@ static void expect_tokens(const token_list *list, const char *const *expected, s
         }
     }
 }
-
-/* -------- contract tests -------- */
 
 static void test_ascii_unchanged(void) {
     token_list list;
@@ -239,8 +235,6 @@ static void test_legacy_dispatch(void) {
     tokenize_direct("cafe\xCC\x81", 2u, &nfd2);
     assert(strcmp(nfc2.tokens[0], nfd2.tokens[0]) == 0);
 }
-
-/* -------- graph-level tests -------- */
 
 static void test_graph_normalization_identity(void) {
     atp_graph_config config = atp_graph_default_config();

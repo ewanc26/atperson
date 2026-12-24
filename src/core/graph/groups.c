@@ -1,6 +1,6 @@
 #include "graph_internal.h"
 
-/* -------- episode group index (issue #55) --------
+/* episode group index (issue #55)
  *
  * Derived, inspectable structure over the episode array. Episodes are
  * grouped by their summary-token set: the group key is the FNV-1a hash of

@@ -88,10 +88,6 @@ SyncLimits default_limits() {
     return limits;
 }
 
-/* ---------------------------------------------------------------- */
-/* Backoff                                                           */
-/* ---------------------------------------------------------------- */
-
 void test_backoff_grows_deterministically_and_is_bounded() {
     const auto config = no_jitter_config().backoff;
     atperson::Backoff backoff(config);
@@ -131,10 +127,6 @@ void test_backoff_jitter_is_deterministic_and_bounded() {
         assert(other.next() <= config.maximum);
     }
 }
-
-/* ---------------------------------------------------------------- */
-/* Failure classification and config                                 */
-/* ---------------------------------------------------------------- */
 
 void test_failure_classification() {
     const atperson::RetryableError retryable("temporary");
@@ -232,10 +224,6 @@ void test_config_environment_overrides() {
     ::unsetenv("ATPERSON_DAEMON_PAGES_PER_CYCLE");
     assert(threw);
 }
-
-/* ---------------------------------------------------------------- */
-/* Loop control flow                                                 */
-/* ---------------------------------------------------------------- */
 
 void test_repeated_cycles_do_not_relearn() {
     const auto dir = scratch_dir("dedup");
@@ -488,10 +476,6 @@ void test_pages_per_cycle_bounds_each_cycle() {
     assert(report.learned == 3u);
     assert(report.exhausted);
 }
-
-/* ---------------------------------------------------------------- */
-/* Restart resume                                                    */
-/* ---------------------------------------------------------------- */
 
 void test_restart_resumes_without_duplicate_training() {
     const auto dir = scratch_dir("restart");

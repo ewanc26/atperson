@@ -411,7 +411,7 @@ static int run_replay(const char *dir) {
     atp_graph_destroy(fresh);
     atp_ledger_destroy(ledger);
 
-    /* --- A payload-less LEARNED entry fails the rebuild honestly. --- */
+    /* A payload-less LEARNED entry fails the rebuild honestly. */
     /* (v1-migrated ledgers: the training input is gone.) */
     remove_dir_files(dir);
     CHECK(atp_mkdir(dir) == 0);
@@ -426,7 +426,6 @@ static int run_replay(const char *dir) {
     atp_graph_destroy(fresh);
     atp_ledger_destroy(ledger);
 
-    /* --- Argument validation. --- */
     CHECK(atp_replay_ledger(NULL, NULL, NULL) == ATP_ERR_INVALID_ARGUMENT);
 
     remove_dir_files(dir);

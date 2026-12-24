@@ -377,7 +377,6 @@ PreflightReport run_preflight(const PreflightEnvironment &environment, const Arm
         }
     }
 
-    /* Control state. */
     ControlState control;
     bool control_loaded = false;
     try {
@@ -408,7 +407,6 @@ PreflightReport run_preflight(const PreflightEnvironment &environment, const Arm
             problems.empty() ? "not paused, writes on, dry-run off, online" : detail);
     }
 
-    /* Policy. */
     OutboundPolicy policy;
     bool policy_loaded = false;
     std::vector<OutboundActionKind> enabled;

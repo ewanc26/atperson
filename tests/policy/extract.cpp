@@ -120,10 +120,6 @@ std::string quote(const std::string &text) {
     })";
 }
 
-/* ---------------------------------------------------------------- */
-/* Top-level posts                                                   */
-/* ---------------------------------------------------------------- */
-
 void test_top_level_post() {
     const SyncObservation obs = extract(top_level("an ordinary post"));
     if (obs.text != "an ordinary post" || obs.policy_reason != PolicyReason::Eligible) {
@@ -135,10 +131,6 @@ void test_top_level_post() {
     }
     std::printf("ok top-level post\n");
 }
-
-/* ---------------------------------------------------------------- */
-/* Replies                                                           */
-/* ---------------------------------------------------------------- */
 
 void test_reply_context_preserved() {
     const SyncObservation obs = extract(reply("a nested reply"));
@@ -238,10 +230,6 @@ void test_reply_with_missing_uri_field() {
     std::printf("ok partial reply identifiers\n");
 }
 
-/* ---------------------------------------------------------------- */
-/* Quotes                                                            */
-/* ---------------------------------------------------------------- */
-
 void test_quote_with_own_text_is_tagged() {
     const SyncObservation obs = extract(quote("look at this"));
     if (obs.policy_reason != PolicyReason::Quote) {
@@ -281,10 +269,6 @@ void test_quote_without_own_text_is_skipped_empty() {
     }
     std::printf("ok quote without own text skipped\n");
 }
-
-/* ---------------------------------------------------------------- */
-/* Malformed items                                                   */
-/* ---------------------------------------------------------------- */
 
 void test_item_without_post_is_rejected() {
     Json item(parse(R"({"reason": {}})"));

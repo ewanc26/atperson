@@ -50,10 +50,6 @@ atperson::SyncObservation obs(const std::string &uri, const std::string &text) {
     };
 }
 
-/* ---------------------------------------------------------------- */
-/* Ingestion state format                                            */
-/* ---------------------------------------------------------------- */
-
 void test_missing_file_is_clean_initial_state() {
     const auto dir = scratch_dir("missing");
     const auto state = atperson::load_ingestion_state(dir / "state.json",
@@ -403,9 +399,7 @@ void test_jetstream_kind_timeline_cursor_not_reusable() {
     assert(loaded.source.account_did.empty());
 }
 
-/* ---------------------------------------------------------------- */
-/* Sync engine: restart and failure semantics (offline fixtures)      */
-/* ---------------------------------------------------------------- */
+/* Sync engine: restart and failure semantics (offline fixtures) */
 
 /* Fixture feed: page 0 has two items and cursor c1, page 1 (from c1) has one
  * item and no cursor (exhausted). */
@@ -682,10 +676,6 @@ void test_observation_budget_checkpoints_mid_traversal() {
     assert(state.catchup.active);
     assert(state.catchup.cursor == std::optional<std::string>("c1"));
 }
-
-/* ---------------------------------------------------------------- */
-/* Ingestion policy integration                                      */
-/* ---------------------------------------------------------------- */
 
 /* A policy-skipped item: empty text plus a skip reason, as the network
  * client produces them. */

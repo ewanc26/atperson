@@ -172,10 +172,6 @@ void test_duplicate_events_link_once() {
     assert(final_journal.events.size() == 1u);
 }
 
-/* ---------------------------------------------------------------- */
-/* Sync-engine integration                                           */
-/* ---------------------------------------------------------------- */
-
 atperson::SyncObservation reply_observation(const std::string &uri, const std::string &parent) {
     atperson::SyncObservation observation;
     observation.text = "a reply to the action";

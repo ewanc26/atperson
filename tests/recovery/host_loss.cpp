@@ -137,7 +137,6 @@ void fold_journal_valence(LanguageGraph &graph, const std::filesystem::path &jou
 void test_host_loss_recovers_learned_state_from_the_network() {
     FakePds pds;
 
-    /* ---- the original host ------------------------------------------ */
     Scenario original("host-loss-original");
     (void)original.run(host_feed(), 1);
     {
@@ -172,7 +171,7 @@ void test_host_loss_recovers_learned_state_from_the_network() {
     assert(before_valence.has_value());
     assert(before_valence->positive_events == 1u);
 
-    /* ---- publish: the only thing that will survive ------------------ */
+    /* publish: the only thing that will survive */
     const std::filesystem::path replicate_cursor = original.dir / "replicate-cursor.json";
     const std::filesystem::path thoughts_dir = original.dir / "thoughts";
     {
@@ -188,11 +187,9 @@ void test_host_loss_recovers_learned_state_from_the_network() {
     /* The network holds provenance, never the observed text. */
     pds.serve_all_contents(source_texts());
 
-    /* ---- kill the host ---------------------------------------------- */
     std::filesystem::remove_all(original.dir);
     assert(!std::filesystem::exists(original.dir));
 
-    /* ---- the fresh host --------------------------------------------- */
     Scenario fresh("host-loss-fresh");
     const ReconstructReport rebuilt =
         reconstruct_state(pds, fresh.ledger_file, fresh.journal_file(), fresh.dir / "thoughts");

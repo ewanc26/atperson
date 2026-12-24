@@ -166,8 +166,6 @@ void shape_journal(const std::filesystem::path &path, std::int64_t at) {
     append_resolution(path, "expired", at - 2);
 }
 
-/* --- store ------------------------------------------------------------- */
-
 int test_store_round_trip() {
     const auto dir = scratch_dir("store");
     const auto store = dir / "metrics";
@@ -324,8 +322,6 @@ int test_store_torn_and_mismatch() {
     }
     return 0;
 }
-
-/* --- pass -------------------------------------------------------------- */
 
 int test_pass_first_snapshot_schema() {
     const auto dir = scratch_dir("first");
@@ -618,8 +614,6 @@ int test_store_rejects_overwrite() {
     }
     return 0;
 }
-
-/* --- CLI --------------------------------------------------------------- */
 
 int test_cli_surface() {
     const auto dir = scratch_dir("cli");

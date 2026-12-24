@@ -84,7 +84,7 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
         snapshot.previous_at = previous->at;
     }
 
-    /* --- actions: executed vs. admitted, cumulative -------------------- */
+    /* actions: executed vs. admitted, cumulative */
 
     for (const JournalAction &action : journal.actions) {
         ++snapshot.actions.attempts;
@@ -112,7 +112,7 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
             static_cast<double>(snapshot.actions.attempts);
     }
 
-    /* --- interaction: terminal intent outcomes (#150), cumulative ------- */
+    /* interaction: terminal intent outcomes (#150), cumulative */
 
     std::vector<std::string> intent_order;
     std::map<std::string, const JournalIntent *> latest_intents;
@@ -151,7 +151,7 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
             static_cast<double>(terminal);
     }
 
-    /* --- reply/quote ratio, cumulative ---------------------------------- */
+    /* reply/quote ratio, cumulative */
 
     for (const JournalEvent &event : journal.events) {
         ++snapshot.reply_ratio.events;
@@ -165,7 +165,7 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
             static_cast<double>(snapshot.reply_ratio.events);
     }
 
-    /* --- valence drift, cumulative (#13) -------------------------------- */
+    /* valence drift, cumulative (#13) */
 
     {
         std::set<std::string> tokens;
@@ -177,7 +177,7 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
         snapshot.valence.tokens = tokens.size();
     }
 
-    /* --- familiarity growth, cumulative from the ledger ----------------- */
+    /* familiarity growth, cumulative from the ledger */
 
     {
         const std::map<std::string, std::uint64_t> first_seen = author_first_seen(graph);
@@ -199,8 +199,6 @@ SelfEvalReport run_self_eval_pass(const std::filesystem::path &metrics_dir,
                 static_cast<double>(snapshot.familiarity.authors);
         }
     }
-
-    /* --- bounded period trace ------------------------------------------- */
 
     std::vector<std::string> window_new_authors;
     {
