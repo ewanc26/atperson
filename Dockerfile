@@ -1,5 +1,5 @@
 # Build stage
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:26.04 AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -27,7 +27,7 @@ RUN cmake -S . -B build -G Ninja \
     find /src/build -name "*.so*" -exec cp -d {} /usr/local/lib/ \;
 
 # Runtime stage
-FROM ubuntu:24.04 AS runner
+FROM ubuntu:26.04 AS runner
 
 ENV DEBIAN_FRONTEND=noninteractive
 
