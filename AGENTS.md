@@ -285,6 +285,10 @@ cmake --build build-core -j
 ctest --test-dir build-core --output-on-failure
 ```
 
+Build incrementally: keep build directories and caches and rebuild only what
+changed. When a step fails, fix that step and resume; never restart the whole
+build for one failure.
+
 For changes touching public C APIs, C++ integration, ingestion or networking,
 also configure/build/test with `ATPERSON_BUILD_NETWORK=ON` so the Wolfram-backed
 runtime remains compatible.
